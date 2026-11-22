@@ -1,0 +1,10 @@
+{
+  "currentPhase": 1,
+  "activeExperiment": "experimentA",
+  "experimentStage": "not_started",
+  "unlockedTerms": [],
+  "completedExperiments": [],
+  "completedPhases": [],
+  "codeReviewPassed": false,
+  "lastUpdated": null
+}

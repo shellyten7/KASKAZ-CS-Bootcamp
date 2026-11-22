@@ -1,0 +1,516 @@
+{
+  "version": 2,
+  "courseTitle": "KASKAZ CS Bootcamp — Browser-First, Problem-First",
+  "phases": [
+    {
+      "phase": 1,
+      "slug": "01-punch-card-html",
+      "directory": "curriculum/01-punch-card-html",
+      "entryFile": "curriculum/01-punch-card-html/card.html",
+      "status": "active",
+      "title": "The Document as a Digital Punch Card",
+      "episodes": [
+        "https://www.youtube.com/watch?v=O5nskjZ_GoI"
+      ],
+      "videoPrompts": [
+        {
+          "title": "Early Computing (Crash Course CS #1)",
+          "url": "https://www.youtube.com/watch?v=O5nskjZ_GoI",
+          "watchWhen": "before_or_after_experimentA",
+          "youtubeGeminiPrompt": "Quiz me interactively on this video to make sure I caught the key ideas before I start my first hands-on lab. Ask me 4 short questions, ONE question at a time, and wait for my answer before asking the next one. Focus on: (1) why people moved from manual human tables to mechanical computing machines, (2) how Jacquard's loom and Herman Hollerith's punch cards encoded instructions or data onto a physical medium, and (3) why a machine needs clear, unambiguous structure instead of guessing like a human. If I miss something, give me a gentle hint with the clickable video timestamp so I can rewatch that moment. Keep it conceptual—do not mention CSS, JavaScript, or coding syntax."
+        }
+      ],
+      "episodeNotes": "Crash Course Computer Science Ep 1: Early Computing (punch cards as structured instructions encoded in a physical medium).",
+      "gradingMode": "html-static",
+      "devtoolsFocus": [
+        "View Page Source",
+        "Elements"
+      ],
+      "allowedPrimitives": [
+        "raw HTML tags (h1-h6, p, ul, li, strong, em, br, hr)",
+        "HTML entities (&lt;, &gt;, &amp;)",
+        "UTF-8 meta tag (<meta charset=\"UTF-8\">)",
+        "HTML comments (<!-- ... -->)",
+        "DOCTYPE (<!DOCTYPE html>)",
+        "document structure (html, head, title, body)"
+      ],
+      "forbiddenEarlyAbstractions": [
+        "CSS",
+        "style attributes",
+        "<style> tags",
+        "external stylesheets",
+        "JavaScript",
+        "<script> tags",
+        "DOM manipulation",
+        "event listeners",
+        "frameworks",
+        "bundlers"
+      ],
+      "vocabularyGate": {
+        "experimentA": {
+          "trigger": "learner reports text collapsed to one line",
+          "unlockTerms": [
+            "element",
+            "opening/closing tag",
+            "whitespace collapsing"
+          ]
+        },
+        "experimentB": {
+          "trigger": "learner reports name in angle brackets vanished",
+          "unlockTerms": [
+            "reserved delimiter",
+            "HTML entity",
+            "character encoding",
+            "UTF-8"
+          ]
+        },
+        "experimentC": {
+          "trigger": "learner notices browser tab shows filename and private note appears visibly on the page",
+          "unlockTerms": [
+            "DOCTYPE",
+            "document metadata",
+            "head/title",
+            "HTML comment"
+          ]
+        },
+        "experimentD": {
+          "trigger": "learner opens DevTools Inspect and compares Elements with View Page Source",
+          "unlockTerms": [
+            "parser",
+            "DOM tree"
+          ]
+        }
+      },
+      "experiments": {
+        "experimentA": {
+          "title": "Why Raw Newlines Disappear",
+          "learnerPrompt": "Open curriculum/01-punch-card-html/card.html (it is completely blank). Type a 3-line bio about yourself—put your name on line 1, a short sentence about yourself on line 2, and a favorite hobby or fact on line 3—using plain text only. Save the file, open it directly in Chrome or Edge, and tell me exactly what you see.",
+          "expectedObservation": "All three lines collapsed into a single run-on line in the browser.",
+          "followUpTask": "Wrap each line of your bio in explicit structural tags (for example a heading and paragraphs) so the browser receives unambiguous instructions about where each piece starts and ends, then save and refresh.",
+          "nextExperiment": "experimentB"
+        },
+        "experimentB": {
+          "title": "Vanishing Angle Brackets & Byte Encoding",
+          "learnerPrompt": "Add a new line to card.html containing a nickname or handle written inside angle brackets (like <YourName>), and include a special character or emoji (like café or a rocket emoji). Save, refresh the browser, and report what happened to the text inside the angle brackets.",
+          "expectedObservation": "The name inside angle brackets disappeared from the rendered page because the browser interpreted <...> as a markup instruction rather than literal text.",
+          "followUpTask": "Escape the literal angle brackets so the browser prints them as text instead of treating them as delimiters, and add a UTF-8 charset declaration so special characters and emojis decode reliably from bytes.",
+          "nextExperiment": "experimentC"
+        },
+        "experimentC": {
+          "title": "Document Header, Tab Title & Hidden Notes",
+          "learnerPrompt": "Look closely at the browser tab at the top of the window—what label is it showing? Next, try typing a quick private reminder note for yourself inside card.html (something you do NOT want a reader to see on the page), save, refresh, and tell me what happened.",
+          "expectedObservation": "The browser tab displays the raw filename card.html instead of a document title, and the private note shows up directly on the rendered page.",
+          "followUpTask": "Give card.html a complete punch-card frame: declare the document type at the very top, separate machine/tab metadata (charset + title) from visible page content, and wrap your private reminder so the browser ignores it when displaying the page.",
+          "nextExperiment": "experimentD"
+        },
+        "experimentD": {
+          "title": "Raw Punch Card vs. Live Browser Tree",
+          "learnerPrompt": "Right-click anywhere on your page in the browser and click 'View Page Source'. Keep that tab open, switch back to your card tab, right-click your name, and click 'Inspect' to open the Elements panel. Try temporarily deleting one closing tag (like </p>), save, refresh, and compare what View Page Source shows versus what the Elements panel shows.",
+          "expectedObservation": "View Page Source shows the exact raw characters from card.html (including the missing closing tag), whereas the Elements panel displays a live, collapsible, auto-repaired tree structure built by the browser.",
+          "followUpTask": "Restore the closing tag so your raw document is clean and valid, then run a work check and complete the Phase 1 'What breaks if...' review.",
+          "nextExperiment": null
+        }
+      },
+      "codeReviewQuestions": [
+        "What breaks (or changes silently) if you delete the <!DOCTYPE html> line from the top of card.html?",
+        "Why did <YourName> vanish when you typed it raw, and how does the browser decide whether '<' is content versus an instruction?",
+        "Why do we declare <meta charset=\"UTF-8\"> even when an emoji seemed to work on your own computer?",
+        "If View Page Source and the Elements panel disagree after you drop a closing tag, which one is the file on disk and which one is what the browser built in memory?"
+      ]
+    },
+    {
+      "phase": 2,
+      "slug": "02-bytes-ascii-utf8",
+      "directory": "curriculum/02-bytes-ascii-utf8",
+      "entryFile": "curriculum/02-bytes-ascii-utf8/encoding-lab.html",
+      "status": "active",
+      "title": "Bytes, ASCII & Character Encoding",
+      "episodes": [
+        "https://www.youtube.com/watch?v=LN0ucKNX0hc",
+        "https://www.youtube.com/watch?v=gI-qXk7XojA",
+        "https://www.youtube.com/watch?v=1GSjbWt0c9M"
+      ],
+      "videoPrompts": [
+        {
+          "title": "Electronic Computing (Crash Course CS #2)",
+          "url": "https://www.youtube.com/watch?v=LN0ucKNX0hc",
+          "watchWhen": "before_experimentA",
+          "youtubeGeminiPrompt": "Quiz me interactively on this video—4 short questions, ONE question at a time, waiting for my answer before moving on. Focus on: (1) what a relay is and why moving mechanical parts caused bottlenecks (and the origin of \"debugging\"), (2) how vacuum tubes and then transistors improved on relays, and (3) the big takeaway that all of these are just faster ways to flip an electrical switch ON or OFF. Give me hints with clickable video timestamps if I get stuck, and finish with a 2-sentence recap. Keep it focused purely on the hardware ideas in this video—no programming syntax yet."
+        },
+        {
+          "title": "Boolean Logic & Logic Gates (Crash Course CS #3)",
+          "url": "https://www.youtube.com/watch?v=gI-qXk7XojA",
+          "watchWhen": "before_experimentA",
+          "youtubeGeminiPrompt": "Quiz me interactively on this video—5 short questions, ONE question at a time, waiting for my answer each time. Focus on: (1) why computers use two states (TRUE/FALSE or 1/0) instead of 10 digits, (2) how NOT, AND, OR, and XOR gates work—give me at least two quick \"if input A is ___ and input B is ___, what comes out?\" scenarios to predict, and (3) how simple gates combine to make bigger decisions. If I miss one, give me a hint with the clickable video timestamp instead of just giving away the answer. Keep it strictly to Boolean logic and gates—do not introduce JavaScript or programming syntax yet."
+        },
+        {
+          "title": "Representing Numbers and Letters with Binary (Crash Course CS #4)",
+          "url": "https://www.youtube.com/watch?v=1GSjbWt0c9M",
+          "watchWhen": "before_experimentA",
+          "youtubeGeminiPrompt": "Quiz me interactively on this video—5 short questions, ONE question at a time, waiting for my answer before moving on. This video is the main foundation for my next lab, so make sure I really nail: (1) what a bit and a byte are, (2) how binary (base-2) represents numbers using powers of 2 (give me one tiny binary number to convert), (3) how ASCII represents letters and symbols as numbers, (4) why ASCII ran out of room for accented letters, other languages, and emojis, and (5) how Unicode solves that problem as a shared standard. Use clickable video timestamps if I need a hint, and keep it conceptual—no CSS or JavaScript."
+        }
+      ],
+      "episodeNotes": "Watch Crash Course CS Episodes 2–4 in order (hardware → Boolean logic → binary representation). This lab anchors deeply on Episode 4 (binary text representation, ASCII, UTF-8, and encoding conventions); Episodes 2–3 will be revisited directly in Phase 4 when TypeScript conditional logic enters.",
+      "gradingMode": "html-bytes",
+      "devtoolsFocus": [
+        "Byte Inspector (bun run inspect-bytes)",
+        "View Page Source",
+        "Elements"
+      ],
+      "allowedPrimitives": [
+        "Phase 1 HTML primitives",
+        "raw bytes inspection via read-only `bun run inspect-bytes`",
+        "<meta charset=\"...\"> declarations",
+        "decimal numeric character references (&#60;)",
+        "hexadecimal numeric character references (&#x1F680;)"
+      ],
+      "forbiddenEarlyAbstractions": [
+        "CSS",
+        "style attributes",
+        "<style> tags",
+        "external stylesheets",
+        "JavaScript",
+        "<script> tags",
+        "DOM manipulation",
+        "event listeners",
+        "frameworks",
+        "bundlers"
+      ],
+      "vocabularyGate": {
+        "experimentA": {
+          "trigger": "learner reports that every character and angle bracket in her HTML file is stored as a binary/decimal number on disk",
+          "unlockTerms": [
+            "bit",
+            "byte",
+            "ASCII",
+            "code point"
+          ]
+        },
+        "experimentB": {
+          "trigger": "learner observes accented characters/emojis taking multiple bytes and turning into garbled symbols when decoded under windows-1252",
+          "unlockTerms": [
+            "Unicode",
+            "variable-width encoding",
+            "mojibake",
+            "encoding convention"
+          ]
+        },
+        "experimentC": {
+          "trigger": "learner sees decimal and hexadecimal numeric character references render the exact same symbols as literal characters or named entities",
+          "unlockTerms": [
+            "numeric character reference",
+            "hexadecimal",
+            "abstraction over bytes"
+          ]
+        }
+      },
+      "experiments": {
+        "experimentA": {
+          "title": "Text on Disk Is Just Numbers",
+          "learnerPrompt": "After watching Crash Course CS Episodes 2–4, open the blank file curriculum/02-bytes-ascii-utf8/encoding-lab.html. Type a single tiny line—just `<h1>Hi</h1>`—and save it. Then run `bun run inspect-bytes` (or ask me to run it for you) and tell me what you notice about the numbers stored for `<`, `h`, `1`, `>`, `H`, and `i`.",
+          "expectedObservation": "Every character in the HTML file—including `<`, `>`, `/`, and `H`—is stored on disk as an 8-bit number (for example `<` is 60 / 00111100 and `H` is 72 / 01001000).",
+          "followUpTask": "Add a short second element (like a `<p>` sentence using plain English letters) to encoding-lab.html, save it, and notice how the total byte count increases by exactly 1 for each plain letter, space, or tag bracket.",
+          "nextExperiment": "experimentB"
+        },
+        "experimentB": {
+          "title": "Breaking 7-Bit ASCII & Triggering Mojibake",
+          "learnerPrompt": "Now add a line to encoding-lab.html containing the letter `A`, an accented word like `café`, and an emoji like `🚀`. At the very top of the file, intentionally put `<meta charset=\"windows-1252\">`. Save, open encoding-lab.html in Chrome or Edge, and also inspect its bytes with `bun run inspect-bytes`. Tell me what happened on screen and what you notice about how many bytes `A`, `é`, and `🚀` take!",
+          "expectedObservation": "`A` takes 1 byte, `é` takes 2 bytes, and `🚀` takes 4 bytes—and forcing the browser to decode those exact bytes with windows-1252 turns `café 🚀` into garbled text like `cafÃ© ðŸš€`.",
+          "followUpTask": "Change only the charset declaration from `windows-1252` to `UTF-8`, save, and refresh Chrome or Edge to prove that fixing the shared convention fixes the page without changing a single byte of the text itself.",
+          "nextExperiment": "experimentC"
+        },
+        "experimentC": {
+          "title": "Numbers Straight Into HTML",
+          "learnerPrompt": "Add one more paragraph to encoding-lab.html that writes literal angle brackets and an emoji using ONLY numbers—try `&#60;`, `&#62;`, and `&#x1F680;`—wrapped inside a full valid HTML document (`<!DOCTYPE html>`, `<html>`, `<head>` with `<meta charset=\"UTF-8\">` and `<title>`, and `<body>`). Save, open it in the browser, and compare what renders on screen against what you see in View Page Source.",
+          "expectedObservation": "The browser renders `<`, `>`, and `🚀` directly from the decimal (`&#60;`) and hexadecimal (`&#x1F680;`) numbers, while View Page Source still shows the raw ASCII digits.",
+          "followUpTask": "Verify your completed encoding-lab.html with a work check, then complete the Phase 2 'What breaks if...' review.",
+          "nextExperiment": null
+        }
+      },
+      "codeReviewQuestions": [
+        "Why did `A` take 1 byte on disk while `é` took 2 bytes and `🚀` took 4 bytes?",
+        "When `café 🚀` turned into `cafÃ© ðŸš€`, did the bytes saved on your hard drive actually change—or what changed?",
+        "How are `&lt;` (from Phase 1) and `&#60;` (from Phase 2) related under the hood?",
+        "Why is `<meta charset=\"UTF-8\">` called a convention rather than magic built into the hardware?"
+      ]
+    },
+    {
+      "phase": 3,
+      "slug": "03-xml-document-model",
+      "directory": "curriculum/03-xml-document-model",
+      "entryFile": "curriculum/03-xml-document-model/profile.html",
+      "status": "active",
+      "title": "Conventions, XML Strictness & The Document Model",
+      "episodes": [
+        "https://www.youtube.com/watch?v=6PWOswN4lgg"
+      ],
+      "videoPrompts": [
+        {
+          "title": "Theory - Markup Languages (S Tier Web Dev)",
+          "url": "https://www.youtube.com/watch?v=6PWOswN4lgg",
+          "watchWhen": "before_experimentA",
+          "youtubeGeminiPrompt": "Quiz me interactively on this video—4 short questions, ONE question at a time, waiting for my answer before continuing. Focus on: (1) what a markup language is in plain English, (2) the difference in purpose between HTML, XML, and LaTeX, (3) why different markup languages exist even though they all annotate plain text, and (4) ask me to give one real-world example of when you would pick HTML vs. XML. If I miss anything, give me a short hint with a clickable timestamp. Do not teach coding syntax, CSS, or JavaScript—keep it focused on markup language concepts."
+        }
+      ],
+      "episodeNotes": "Watch 'Theory - Markup Languages' (4m 15s, S Tier Web Dev) at the start of Phase 3 as the bridge from Phase 2's Episode 4 bytes/conventions into markup languages (HTML, XML, LaTeX), then jump into hands-on HTML vs. strict XML tree experiments before Phase 4 introduces programmatic DOM manipulation.",
+      "gradingMode": "xml-and-html-model",
+      "devtoolsFocus": [
+        "View Page Source",
+        "Elements",
+        "Native Browser XML Viewer / XML Parsing Error Banner"
+      ],
+      "allowedPrimitives": [
+        "Phase 1–2 HTML primitives",
+        "XML documents (.xml) opened directly in Chrome/Edge",
+        "strict XML conventions (single root, case-sensitive tags, self-closing tags, quoted attributes, &amp; escaping)",
+        "semantic HTML5 elements (header, main, article, section, footer, dl, dt, dd, ul, li)",
+        "HTML attributes (lang, id, title, data-*)"
+      ],
+      "forbiddenEarlyAbstractions": [
+        "CSS",
+        "style attributes",
+        "<style> tags",
+        "external stylesheets",
+        "JavaScript",
+        "<script> tags",
+        "DOM manipulation",
+        "event listeners",
+        "frameworks",
+        "bundlers"
+      ],
+      "vocabularyGate": {
+        "experimentA": {
+          "trigger": "learner reports that DevTools Elements split or rearranged her overlapping/misnested HTML tags into a non-overlapping hierarchy",
+          "unlockTerms": [
+            "tree hierarchy",
+            "parent/child/sibling nodes",
+            "well-formed nesting",
+            "error recovery"
+          ]
+        },
+        "experimentB": {
+          "trigger": "learner sees Chrome/Edge halt with an XML Parsing Error on sloppy markup and then render a collapsible XML tree once every strict rule is satisfied",
+          "unlockTerms": [
+            "XML convention",
+            "well-formedness",
+            "attribute syntax",
+            "case sensitivity",
+            "self-closing tag",
+            "strict vs. forgiving parser"
+          ]
+        },
+        "experimentC": {
+          "trigger": "learner inspects her semantic HTML profile in DevTools Elements and distinguishes element containers, key-value attributes, and inner text",
+          "unlockTerms": [
+            "Document Model",
+            "node types (element / attribute / text)",
+            "semantic structure",
+            "syntax vs. semantics"
+          ]
+        }
+      },
+      "experiments": {
+        "experimentA": {
+          "title": "Overlapping Tags Cannot Form a Tree",
+          "learnerPrompt": "Open the blank file curriculum/03-xml-document-model/broken-tree.html. Type a deliberately overlapping line: `<p><strong>Hello <em>world</strong>!</em></p>`. Save it, open it in Chrome or Edge, and compare **View Page Source** side-by-side with the **Elements** panel in DevTools. Tell me what the browser secretly did to `<em>`!",
+          "expectedObservation": "View Page Source shows the crossed tags literally, while DevTools Elements secretly closed `<em>` early and opened a brand-new `<em>` around `!` so that no two elements overlap.",
+          "followUpTask": "Rewrite broken-tree.html so the tags nest cleanly (last opened, first closed) without forcing the browser to guess or duplicate elements, then verify in DevTools Elements.",
+          "nextExperiment": "experimentB"
+        },
+        "experimentB": {
+          "title": "HTML Forgiveness vs. Native XML Strictness",
+          "learnerPrompt": "Open the blank file curriculum/03-xml-document-model/strict-card.xml. Put a deliberately sloppy snippet inside it—try leaving a tag unclosed, mixing uppercase/lowercase like `<Name></name>`, writing an unquoted attribute like `<card lang=en>`, and using a raw ampersand like `Cats & Dogs`. Save and open strict-card.xml directly in Chrome or Edge. Tell me what appears on screen!",
+          "expectedObservation": "Instead of guessing or repairing mistakes like HTML did, Chrome/Edge refuses to render the document and shows a red XML Parsing Error pointing to the exact line and column.",
+          "followUpTask": "Fix strict-card.xml one rule at a time—single root element, exact case-matching tags, quoted attributes (e.g. `lang=\"en\"`), self-closing empty tags if used (`<divider/>`), and escaped `&amp;`—until Chrome/Edge switches from an error page to a clean collapsible XML tree.",
+          "nextExperiment": "experimentC"
+        },
+        "experimentC": {
+          "title": "Designing a Clean Document Model",
+          "learnerPrompt": "Now bring those strict tree and attribute conventions back to HTML in curriculum/03-xml-document-model/profile.html. Build a structured personal or book/project catalog card with `<!DOCTYPE html>`, `<html lang=\"en\">`, `<head>` (`<meta charset=\"UTF-8\">` + `<title>`), and a `<body>` using semantic containers (such as `<header>`, `<main>`, `<article>`, `<section>`, or `<dl>/<dt>/<dd>`) plus meaningful attributes (`id`, `title`). Open it in DevTools **Elements**, expand the arrows, and describe the three kinds of pieces you see in the tree.",
+          "expectedObservation": "DevTools Elements reveals a nested hierarchy made of element containers, key-value attributes attached to opening tags, and text inside elements—all organized cleanly by meaning.",
+          "followUpTask": "Run a final Phase 3 work check to verify both strict-card.xml and profile.html, then complete the Phase 3 'What breaks if...' review.",
+          "nextExperiment": null
+        }
+      },
+      "codeReviewQuestions": [
+        "Why is it mathematically impossible for `<p><strong>Hello <em>world</strong>!</em></p>` to exist as a true tree without the browser rewriting it?",
+        "Name three mistakes HTML quietly forgives that immediately trigger an XML Parsing Error in Chrome/Edge.",
+        "Why did a raw `&` (like `Cats & Dogs`) break strict-card.xml, and how does that connect back to Phase 1's `<` delimiter?",
+        "In your profile.html Document Model, what is the difference between an element, an attribute, and a text node?"
+      ]
+    },
+    {
+      "phase": 4,
+      "slug": "04-live-dom-ts",
+      "directory": "curriculum/04-live-dom-ts",
+      "status": "planned",
+      "title": "The Live DOM, Boolean Logic & Typed Event Logger",
+      "episodes": [
+        "https://www.youtube.com/watch?v=LN0ucKNX0hc",
+        "https://www.youtube.com/watch?v=gI-qXk7XojA"
+      ],
+      "episodeNotes": "Revisit Crash Course CS Episodes 2–3 right as JavaScript/TypeScript conditional logic (if/else, &&, ||, !) enters, paired with Episodes 5–12 and 25–26 (GUIs & event-driven programs) and her first unstyled TypeScript event logger.",
+      "gradingMode": "playwright-and-tsc",
+      "devtoolsFocus": [
+        "Console",
+        "Elements > Event Listeners"
+      ],
+      "frictionGoal": "Feel the repetition and brittleness of mutating el.style inline and attaching individual addEventListener calls to every generated log row.",
+      "allowedPrimitives": [
+        "Phase 1–3 HTML & Document Model primitives",
+        "strict TypeScript via Bun HTML dev server",
+        "Boolean logic (if/else, &&, ||, !)",
+        "document.querySelector / createElement / textContent",
+        "per-element addEventListener",
+        "inline el.style mutations",
+        "typed event payload interfaces"
+      ],
+      "forbiddenEarlyAbstractions": [
+        ".css files",
+        "<style> tags",
+        "CSSStyleSheet",
+        "event delegation",
+        "localStorage",
+        "indexedDB",
+        "innerHTML for user data",
+        "any type",
+        "frameworks",
+        "Vite / Webpack"
+      ],
+      "vocabularyGate": {}
+    },
+    {
+      "phase": 5,
+      "slug": "05-cssom-delegation",
+      "directory": "curriculum/05-cssom-delegation",
+      "status": "planned",
+      "title": "CSSOM, Cascade & Event Delegation",
+      "episodes": [],
+      "episodeNotes": "Refactor Phase 4 friction into CSSStyleSheet / external .css, bubbling delegation, and CustomEvent—then feel browser refresh wipe in-memory state.",
+      "gradingMode": "playwright",
+      "devtoolsFocus": [
+        "Elements > Styles",
+        "Elements > Computed",
+        "Console"
+      ],
+      "frictionGoal": "Hit browser refresh and lose the entire carefully logged event history so Phase 6 persistence solves a real pain point.",
+      "allowedPrimitives": [
+        "Phase 1–4 primitives",
+        "CSSStyleSheet & insertRule / cssRules",
+        "external .css stylesheets",
+        "getComputedStyle",
+        "event bubbling & container delegation",
+        "Element.closest()",
+        "CustomEvent",
+        "in-memory TypeScript state"
+      ],
+      "forbiddenEarlyAbstractions": [
+        "localStorage",
+        "sessionStorage",
+        "indexedDB",
+        "cookies",
+        "fetch / backend API calls",
+        "SQLite",
+        "CSS frameworks",
+        "JS UI frameworks"
+      ],
+      "vocabularyGate": {}
+    },
+    {
+      "phase": 6,
+      "slug": "06-sqlite-persistence",
+      "directory": "curriculum/06-sqlite-persistence",
+      "status": "planned",
+      "title": "Relational Persistence with bun:sqlite",
+      "episodes": [],
+      "episodeNotes": "Pre-built read-only bridge-server.ts wires the browser UI to src/event-store.ts so she focuses purely on SQL tables, append-only logs, parameterized queries, and TS row-mappers.",
+      "gradingMode": "bun-sqlite-and-playwright",
+      "devtoolsFocus": [
+        "Elements",
+        "Console"
+      ],
+      "frictionGoal": "See events survive refresh via a mysterious black-box bridge-server.ts so deleting that bridge in Phase 7 reveals why HTTP backends exist.",
+      "allowedPrimitives": [
+        "Phase 1–5 primitives",
+        "bun:sqlite",
+        "SQL DDL (CREATE TABLE, indexes, constraints)",
+        "parameterized INSERT / SELECT queries",
+        "strict TypeScript row-mappers",
+        "pre-built bridge-server.ts (read-only)"
+      ],
+      "forbiddenEarlyAbstractions": [
+        "ORMs (Prisma, Drizzle, TypeORM)",
+        "SQL query builders",
+        "string-interpolated SQL",
+        "editing bridge-server.ts",
+        "authoring HTTP routes",
+        "Hono / Express"
+      ],
+      "vocabularyGate": {}
+    },
+    {
+      "phase": 7,
+      "slug": "07-hono-sse-network",
+      "directory": "curriculum/07-hono-sse-network",
+      "status": "planned",
+      "title": "Delete the Bridge: Hono, Zod & Server-Sent Events",
+      "episodes": [],
+      "episodeNotes": "Delete bridge-server.ts first; build explicit HTTP routes with Hono + Zod, browser fetch(), and live multi-tab synchronization over SSE (/stream).",
+      "gradingMode": "http-and-playwright-sse",
+      "devtoolsFocus": [
+        "Network (Fetch/XHR)",
+        "Network (EventStream)"
+      ],
+      "frictionGoal": "Observe every byte crossing the network boundary and see why untrusted input and multi-client state need explicit protocols.",
+      "allowedPrimitives": [
+        "Phase 1–6 primitives",
+        "Hono HTTP server",
+        "Zod runtime validation",
+        "browser fetch()",
+        "HTTP methods, headers, and status codes",
+        "Server-Sent Events (SSE / EventSource)"
+      ],
+      "forbiddenEarlyAbstractions": [
+        "WebSockets",
+        "GraphQL",
+        "tRPC",
+        "ORMs",
+        "skipping runtime validation",
+        "third-party auth libraries"
+      ],
+      "vocabularyGate": {}
+    },
+    {
+      "phase": 8,
+      "slug": "08-capstone-security",
+      "directory": "curriculum/08-capstone-security",
+      "status": "planned",
+      "title": "Full-Stack Capstone & Security Hardening",
+      "episodes": [],
+      "episodeNotes": "Build the end-to-end capstone, execute and defend an XSS callback (closing the loop back to Phase 1–3 delimiters & parsing!), and implement cookie-based auth sessions.",
+      "gradingMode": "full-stack-e2e-security",
+      "devtoolsFocus": [
+        "Network",
+        "Application > Cookies",
+        "Console",
+        "Security"
+      ],
+      "frictionGoal": "Connect every layer from raw UTF-8/HTML/XML conventions through SQLite, HTTP, SSE, and session security into one cohesive mental model.",
+      "allowedPrimitives": [
+        "All Phase 1–7 primitives",
+        "HttpOnly / SameSite session cookies",
+        "password hashing (Bun.password)",
+        "Content-Security-Policy headers",
+        "auth middleware",
+        "HTML escaping & safe rendering"
+      ],
+      "forbiddenEarlyAbstractions": [
+        "plaintext passwords",
+        "unsanitized innerHTML in hardened build",
+        "unparameterized SQL",
+        "black-box auth SaaS wrappers"
+      ],
+      "vocabularyGate": {}
+    }
+  ]
+}
