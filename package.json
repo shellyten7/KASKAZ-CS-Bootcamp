@@ -6,6 +6,6 @@
   "scripts": {
     "check": "bun .grading/check.ts",
     "inspect-bytes": "bun .grading/inspect-bytes.ts",
-    "test:grader": "bun test ./.grading/phase-01.test.ts ./.grading/phase-02.test.ts ./.grading/phase-03.test.ts"
+    "test:grader": "bun test ./.grading/phase-01.test.ts ./.grading/phase-02.test.ts ./.grading/phase-03.test.ts ./.grading/phase-04.test.ts ./.grading/phase-05.test.ts ./.grading/phase-06.test.ts ./.grading/phase-07.test.ts ./.grading/phase-08.test.ts"
   }
 }

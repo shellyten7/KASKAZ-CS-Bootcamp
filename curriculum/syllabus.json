@@ -126,31 +126,17 @@
       "status": "active",
       "title": "Bytes, ASCII & Character Encoding",
       "episodes": [
-        "https://www.youtube.com/watch?v=LN0ucKNX0hc",
-        "https://www.youtube.com/watch?v=gI-qXk7XojA",
         "https://www.youtube.com/watch?v=1GSjbWt0c9M"
       ],
       "videoPrompts": [
         {
-          "title": "Electronic Computing (Crash Course CS #2)",
-          "url": "https://www.youtube.com/watch?v=LN0ucKNX0hc",
-          "watchWhen": "before_experimentA",
-          "youtubeGeminiPrompt": "Quiz me interactively on this video—4 short questions, ONE question at a time, waiting for my answer before moving on. Focus on: (1) what a relay is and why moving mechanical parts caused bottlenecks (and the origin of \"debugging\"), (2) how vacuum tubes and then transistors improved on relays, and (3) the big takeaway that all of these are just faster ways to flip an electrical switch ON or OFF. Give me hints with clickable video timestamps if I get stuck, and finish with a 2-sentence recap. Keep it focused purely on the hardware ideas in this video—no programming syntax yet."
-        },
-        {
-          "title": "Boolean Logic & Logic Gates (Crash Course CS #3)",
-          "url": "https://www.youtube.com/watch?v=gI-qXk7XojA",
-          "watchWhen": "before_experimentA",
-          "youtubeGeminiPrompt": "Quiz me interactively on this video—5 short questions, ONE question at a time, waiting for my answer each time. Focus on: (1) why computers use two states (TRUE/FALSE or 1/0) instead of 10 digits, (2) how NOT, AND, OR, and XOR gates work—give me at least two quick \"if input A is ___ and input B is ___, what comes out?\" scenarios to predict, and (3) how simple gates combine to make bigger decisions. If I miss one, give me a hint with the clickable video timestamp instead of just giving away the answer. Keep it strictly to Boolean logic and gates—do not introduce JavaScript or programming syntax yet."
-        },
-        {
           "title": "Representing Numbers and Letters with Binary (Crash Course CS #4)",
           "url": "https://www.youtube.com/watch?v=1GSjbWt0c9M",
           "watchWhen": "before_experimentA",
-          "youtubeGeminiPrompt": "Quiz me interactively on this video—5 short questions, ONE question at a time, waiting for my answer before moving on. This video is the main foundation for my next lab, so make sure I really nail: (1) what a bit and a byte are, (2) how binary (base-2) represents numbers using powers of 2 (give me one tiny binary number to convert), (3) how ASCII represents letters and symbols as numbers, (4) why ASCII ran out of room for accented letters, other languages, and emojis, and (5) how Unicode solves that problem as a shared standard. Use clickable video timestamps if I need a hint, and keep it conceptual—no CSS or JavaScript."
+          "youtubeGeminiPrompt": "Quiz me interactively on this video—5 short questions, ONE question at a time, waiting for my answer before moving on. Use plain everyday words (and explain any special computer words in simple terms first). Make sure I really nail: (1) what a bit (a single on/off switch) and a byte (a group of 8 switches) are, (2) how binary (counting with just 0 and 1) represents numbers using powers of 2 (give me one tiny binary number to convert), (3) how ASCII matches letters and symbols to numbers, (4) why ASCII ran out of room for accented letters, other languages, and emojis, and (5) how Unicode solves that problem as a shared rulebook. Use clickable video timestamps if I need a hint, and keep it conceptual—no styling or programming syntax."
         }
       ],
-      "episodeNotes": "Watch Crash Course CS Episodes 2–4 in order (hardware → Boolean logic → binary representation). This lab anchors deeply on Episode 4 (binary text representation, ASCII, UTF-8, and encoding conventions); Episodes 2–3 will be revisited directly in Phase 4 when TypeScript conditional logic enters.",
+      "episodeNotes": "Watch Crash Course CS Episode 4 (binary numbers, text codes, and shared writing conventions). Episodes 2 and 3 now anchor Lessons 4 and 5 right after markup conventions.",
       "gradingMode": "html-bytes",
       "devtoolsFocus": [
         "Byte Inspector (bun run inspect-bytes)",
@@ -207,7 +193,7 @@
       "experiments": {
         "experimentA": {
           "title": "Text on Disk Is Just Numbers",
-          "learnerPrompt": "After watching Crash Course CS Episodes 2–4, open the blank file curriculum/02-bytes-ascii-utf8/encoding-lab.html. Type a single tiny line—just `<h1>Hi</h1>`—and save it. Then run `bun run inspect-bytes` (or ask me to run it for you) and tell me what you notice about the numbers stored for `<`, `h`, `1`, `>`, `H`, and `i`.",
+          "learnerPrompt": "After watching Crash Course CS Episode 4, open the blank file curriculum/02-bytes-ascii-utf8/encoding-lab.html. Type a single tiny line—just `<h1>Hi</h1>`—and save it. Then run `bun run inspect-bytes` (or ask me to run it for you) and tell me what you notice about the numbers stored for `<`, `h`, `1`, `>`, `H`, and `i`.",
           "expectedObservation": "Every character in the HTML file—including `<`, `>`, `/`, and `H`—is stored on disk as an 8-bit number (for example `<` is 60 / 00111100 and `H` is 72 / 01001000).",
           "followUpTask": "Add a short second element (like a `<p>` sentence using plain English letters) to encoding-lab.html, save it, and notice how the total byte count increases by exactly 1 for each plain letter, space, or tag bracket.",
           "nextExperiment": "experimentB"
@@ -252,7 +238,7 @@
           "youtubeGeminiPrompt": "Quiz me interactively on this video—4 short questions, ONE question at a time, waiting for my answer before continuing. Focus on: (1) what a markup language is in plain English, (2) the difference in purpose between HTML, XML, and LaTeX, (3) why different markup languages exist even though they all annotate plain text, and (4) ask me to give one real-world example of when you would pick HTML vs. XML. If I miss anything, give me a short hint with a clickable timestamp. Do not teach coding syntax, CSS, or JavaScript—keep it focused on markup language concepts."
         }
       ],
-      "episodeNotes": "Watch 'Theory - Markup Languages' (4m 15s, S Tier Web Dev) at the start of Phase 3 as the bridge from Phase 2's Episode 4 bytes/conventions into markup languages (HTML, XML, LaTeX), then jump into hands-on HTML vs. strict XML tree experiments before Phase 4 introduces programmatic DOM manipulation.",
+      "episodeNotes": "Watch 'Theory - Markup Languages' (4m 15s, S Tier Web Dev) at the start of Phase 3 as the bridge from Phase 2's Episode 4 bytes/conventions into markup languages (HTML, XML, LaTeX), then jump into hands-on HTML vs. strict XML tree experiments before Phase 4 introduces clickable switches and inline look-and-color settings.",
       "gradingMode": "xml-and-html-model",
       "devtoolsFocus": [
         "View Page Source",
@@ -341,34 +327,542 @@
     },
     {
       "phase": 4,
-      "slug": "04-live-dom-ts",
-      "directory": "curriculum/04-live-dom-ts",
-      "status": "planned",
-      "title": "The Live DOM, Boolean Logic & Typed Event Logger",
+      "slug": "04-switches-inline-style",
+      "directory": "curriculum/04-switches-inline-style",
+      "entryFile": "curriculum/04-switches-inline-style/switches.html",
+      "status": "active",
+      "title": "Switches, Status Lamps & Inline Look Settings",
       "episodes": [
-        "https://www.youtube.com/watch?v=LN0ucKNX0hc",
+        "https://www.youtube.com/watch?v=LN0ucKNX0hc"
+      ],
+      "videoPrompts": [
+        {
+          "title": "Electronic Computing (Crash Course CS #2)",
+          "url": "https://www.youtube.com/watch?v=LN0ucKNX0hc",
+          "watchWhen": "before_experimentA",
+          "youtubeGeminiPrompt": "Quiz me interactively on this video—4 short questions, ONE question at a time, waiting for my answer before moving on. Use plain everyday words and explain any special terms in simple words first. Focus on: (1) what an electromechanical relay (an electrically flipped physical switch) is and why moving parts slowed machines down and caused \"bugs\", (2) how vacuum tubes (glass switches with no moving parts) and transistors (tiny solid switches) improved on relays, and (3) the big takeaway that all three are just faster ways to flip an electrical switch ON or OFF. Give me hints with clickable video timestamps if I get stuck, and finish with a 2-sentence recap. No programming syntax yet."
+        }
+      ],
+      "episodeNotes": "Watch Crash Course CS Episode 2 (relays, vacuum tubes, transistors as fast ON/OFF switches). Introduce HTML two-state switches and inline style=\"...\" look-and-color settings directly inside tags—zero stylesheets, zero CSS classes, and zero scripts—so the learner discovers that static HTML switches cannot wire themselves to a lamp.",
+      "gradingMode": "html-inline-style",
+      "devtoolsFocus": [
+        "View Page Source",
+        "Elements (element.style)"
+      ],
+      "allowedPrimitives": [
+        "Phase 1–3 HTML primitives",
+        "two-state HTML controls (<input type=\"checkbox\">, <label for=\"...\">)",
+        "HTML switch settings (checked, disabled, hidden)",
+        "inline style=\"...\" attribute (look-and-color rules written right inside a single tag, e.g. background-color, color, border, padding)"
+      ],
+      "forbiddenEarlyAbstractions": [
+        "<style> tags",
+        "CSS classes (class=\"...\")",
+        "CSS selectors / rulesets",
+        "external .css stylesheets",
+        "JavaScript / <script> tags",
+        "inline action attributes (onclick, onchange, oninput)",
+        "TypeScript",
+        "frameworks",
+        "bundlers"
+      ],
+      "vocabularyGate": {
+        "experimentA": {
+          "trigger": "learner adds a style=\"...\" setting directly on an HTML tag, sees that single box change color/spacing on screen, and finds those settings listed under element.style in DevTools Inspect",
+          "unlockTerms": [
+            "inline style (look-and-color rule written right on one tag)",
+            "style attribute (the HTML setting holding look rules)",
+            "property-value pair (one look name and its chosen setting, like color: white;)"
+          ]
+        },
+        "experimentB": {
+          "trigger": "learner puts clickable tick-box switches and a colored indicator box on switches.html, clicks the switches in the browser, and sees the tick-boxes flip while the lamp stays completely stuck",
+          "unlockTerms": [
+            "input control (a clickable switch or entry box on the page)",
+            "boolean state (a strict two-choice ON-or-OFF switch state)",
+            "static attribute (a fixed tag setting that stays frozen after the page loads)"
+          ]
+        },
+        "experimentC": {
+          "trigger": "learner tests checked, disabled, and hidden attributes and confirms pure HTML tags cannot make flipping one switch change another element's look",
+          "unlockTerms": [
+            "initial state (the starting ON/OFF setup when the page opens)",
+            "unwired switches (controls with no action wire linking them to a lamp)"
+          ]
+        }
+      },
+      "experiments": {
+        "experimentA": {
+          "title": "Painting One Tag Directly",
+          "learnerPrompt": "After watching Crash Course CS Episode 2, open the blank file curriculum/04-switches-inline-style/switches.html. Build a clean full HTML page (`<!DOCTYPE html>`, `<html lang=\"en\">`, `<head>` with `<meta charset=\"UTF-8\">` and `<title>`, and `<body>`) with a heading and one line meant to look like a status lamp (for example, `<p id=\"lamp\">LAMP: OFF</p>`). Inside that `<p>` opening tag, add `style=\"background-color: #333333; color: #ffffff; padding: 12px;\"` (or pick your own colors). Save, open it in Chrome or Edge, right-click the lamp and choose **Inspect**, and tell me what changed on screen and what shows up inside the `element.style` box.",
+          "expectedObservation": "That single line took on a dark background, light text, and padding from the `style=\"...\"` setting inside its own opening tag, and DevTools **Inspect** breaks each rule apart inside the `element.style` box.",
+          "followUpTask": "Give your `style attribute` (the HTML setting holding look rules on that tag) at least three `property-value pairs` (individual look settings like `background-color`, `color`, `border`, or `padding`), try toggling or changing one color right inside DevTools `element.style`, and refresh the page to see whether your DevTools test sticks or vanishes.",
+          "nextExperiment": "experimentB"
+        },
+        "experimentB": {
+          "title": "Switches That Flip Without Wiring",
+          "learnerPrompt": "Just like the relays and transistors in Crash Course CS #2, a computer starts with simple ON/OFF switches. Add two clickable tick-box switches to `switches.html`: `<input type=\"checkbox\" id=\"switchA\">` paired with `<label for=\"switchA\">Switch A</label>`, and a second Switch B (`id=\"switchB\"`) with its `<label>`, right above your lamp. Save, refresh Chrome or Edge, and click Switch A and Switch B on and off. What changes on screen—and what refuses to budge?",
+          "expectedObservation": "Each tick-box flips between checked (ON) and unchecked (OFF), while the inline-styled lamp box stays completely stuck in its starting color and text.",
+          "followUpTask": "Each tick-box is an `input control` (a clickable page switch) holding a `boolean state` (a strict two-choice ON-or-OFF state), while the lamp's `inline style` (the look rule written on that tag) is a `static attribute` (a fixed setting read once at page load). Add a second indicator box with its own `inline style` setting (so your panel has two styled status boxes alongside both labeled switches).",
+          "nextExperiment": "experimentC"
+        },
+        "experimentC": {
+          "title": "Built-In Switch Settings & Hitting the Wall",
+          "learnerPrompt": "Try three built-in HTML switch words directly inside tags: put `checked` inside Switch A's `<input>`, put `disabled` inside Switch B's `<input>`, and put `hidden` on a tiny extra `<p>` note. Save and refresh Chrome or Edge. Tell me what each word did—and whether pure HTML alone gives us any way for clicking Switch A to turn Switch B or your lamp ON or OFF.",
+          "expectedObservation": "`checked` makes Switch A start ON when the page loads, `disabled` locks Switch B so clicks are ignored, and `hidden` hides that message—yet pure HTML has zero way to wire Switch A's state to change the lamp's look.",
+          "followUpTask": "Remove `disabled` so both switches can actually be clicked again (keep a clean `initial state` for your panel), run a work check, and complete the Lesson 4 'What breaks if...' review.",
+          "nextExperiment": null
+        }
+      },
+      "codeReviewQuestions": [
+        "What breaks inside an `inline style` (a look setting written right on a tag) if you leave out the semicolon `;` between `background-color: #333333` and `color: #ffffff`?",
+        "Why do we pair `<label for=\"switchA\">` with `<input id=\"switchA\">` instead of writing plain text beside the box? Try clicking the words 'Switch A' with and without `for`.",
+        "When you clicked Switch A, its `boolean state` (its ON-or-OFF tick) flipped in the browser—why did the `static attribute` (the fixed `style` rule) on your lamp ignore that flip?",
+        "Why did changing a color inside DevTools `element.style` vanish the moment you pressed Refresh?"
+      ]
+    },
+    {
+      "phase": 5,
+      "slug": "05-logic-gates-inline",
+      "directory": "curriculum/05-logic-gates-inline",
+      "entryFile": "curriculum/05-logic-gates-inline/gates.html",
+      "status": "active",
+      "title": "Wiring Logic Gates with Conditional Look Settings",
+      "episodes": [
         "https://www.youtube.com/watch?v=gI-qXk7XojA"
       ],
-      "episodeNotes": "Revisit Crash Course CS Episodes 2–3 right as JavaScript/TypeScript conditional logic (if/else, &&, ||, !) enters, paired with Episodes 5–12 and 25–26 (GUIs & event-driven programs) and her first unstyled TypeScript event logger.",
+      "videoPrompts": [
+        {
+          "title": "Boolean Logic & Logic Gates (Crash Course CS #3)",
+          "url": "https://www.youtube.com/watch?v=gI-qXk7XojA",
+          "watchWhen": "before_experimentA",
+          "youtubeGeminiPrompt": "Quiz me interactively on this video—5 short questions, ONE question at a time, waiting for my answer each time. Keep the words simple and everyday—explain any special logic words with ordinary English first! Focus on: (1) why computers use two choices (ON/OFF or True/False) instead of 10 digits, (2) how NOT (flipper), AND (both must be ON), OR (at least one is ON), and XOR (only one is ON, not both) work—give me at least two quick \"if switch A is ___ and switch B is ___, what comes out?\" scenarios to predict, and (3) how simple two-state rules combine to make bigger decisions. Use clickable timestamps for hints, and do not introduce separate script files or CSS stylesheets yet."
+        }
+      ],
+      "episodeNotes": "Watch Crash Course CS Episode 3 (Boolean logic & NOT/AND/OR/XOR gates). Introduce inline action attributes (onchange/onclick) sneakily inside HTML opening tags—zero <script> tags, zero functions/variables, zero CSS classes or <style> tags—to mutate inline element styles conditionally.",
+      "gradingMode": "html-inline-gates",
+      "devtoolsFocus": [
+        "View Page Source",
+        "Elements",
+        "Console (only if a wire errors)"
+      ],
+      "allowedPrimitives": [
+        "Phase 1–4 HTML & inline style primitives",
+        "inline action attributes (onchange=\"...\", onclick=\"...\") directly on HTML tags",
+        "reading switch state & updating target style/text by id (e.g. switchA.checked, lamp.style.backgroundColor, lamp.textContent)",
+        "two-way checks (if (...) { ... } else { ... }) and logic joins (!, &&, ||, !==)"
+      ],
+      "forbiddenEarlyAbstractions": [
+        "<style> tags",
+        "CSS classes (class=\"...\")",
+        "external .css stylesheets",
+        "<script> tags",
+        "external .js / .ts files",
+        "function / var / let / const keywords",
+        "for / while loops",
+        "addEventListener",
+        "localStorage",
+        "frameworks"
+      ],
+      "vocabularyGate": {
+        "experimentA": {
+          "trigger": "learner adds an onchange action wire to one switch and watches the NOT lamp flip its inline style color and text live in DevTools Elements when clicked",
+          "unlockTerms": [
+            "event attribute / action wire (onchange rule run when a switch flips)",
+            "conditional check (an 'if this is true, do A; otherwise do B' fork)",
+            "NOT gate (a flipper rule using ! that turns ON into OFF and OFF into ON)"
+          ]
+        },
+        "experimentB": {
+          "trigger": "learner wires two switches (A and B) to separate AND, OR, and XOR lamps and tests all four switch combinations in the browser",
+          "unlockTerms": [
+            "Boolean logic (true-or-false decision math)",
+            "AND gate (both-must-be-ON rule using &&)",
+            "OR gate (at-least-one-ON rule using ||)",
+            "XOR gate (only-one-ON-not-both rule using !==)"
+          ]
+        },
+        "experimentC": {
+          "trigger": "learner notices she had to repeat identical rules on both switches and cannot store past values or add numbers with gates alone",
+          "unlockTerms": [
+            "combinational logic (output depends only on current switches, with no memory)",
+            "wiring duplication (copy-pasting identical rules onto multiple tags)"
+          ]
+        }
+      },
+      "experiments": {
+        "experimentA": {
+          "title": "The First Live Wire (A Flipper / NOT Gate)",
+          "learnerPrompt": "After watching Crash Course CS Episode 3, open the blank file curriculum/05-logic-gates-inline/gates.html. Build a clean HTML page with one switch `<input type=\"checkbox\" id=\"notSwitch\">` (plus a `<label>`) and one lamp `<p id=\"notLamp\" style=\"background-color: gold; color: black;\">NOT LAMP: ON</p>` (notice it starts **ON** while the switch is **OFF**!). Now put an `onchange=\"...\"` action wire right inside `<input>`'s opening tag that runs a two-way check: `if (!notSwitch.checked) { ... } else { ... }` (where `!notSwitch.checked` means 'if the switch is NOT ticked') to flip `notLamp.style.backgroundColor` and `notLamp.textContent` between `'gold'`/`'NOT LAMP: ON'` and `'#333333'`/`'NOT LAMP: OFF'`. Save, open in Chrome or Edge with DevTools **Elements** open, click the switch, and tell me what changes both on screen and inside the `<p id=\"notLamp\">` tag in **Elements**!",
+          "expectedObservation": "When the switch is unchecked, `notLamp` stays lit (`gold` / `ON`); checking the switch flips it dark (`OFF`), and DevTools **Elements** visibly rewrites `style=\"...\"` right inside the `<p>` tag every time you click.",
+          "followUpTask": "Test clicking `notSwitch` ON and back OFF again: make sure your `event attribute` (`onchange`, the action wire on the tag) uses a `conditional check` (an `if / else` fork) with `!` (`NOT`, the flipper) so both directions work cleanly.",
+          "nextExperiment": "experimentB"
+        },
+        "experimentB": {
+          "title": "The Two-Switch Gate Bench (AND, OR & XOR)",
+          "learnerPrompt": "Below your flipper gate in `gates.html`, add two new switches (`id=\"switchA\"` and `id=\"switchB\"` with `<label>` tags) and three dark starting lamps (`id=\"andLamp\"`, `id=\"orLamp\"`, and `id=\"xorLamp\"`, each with inline `style` colors and `'OFF'` text). Add `onchange` action wires so: (1) `andLamp` lights up only when **both** switches are checked (`switchA.checked && switchB.checked`), (2) `orLamp` lights up when **either or both** are checked (`switchA.checked || switchB.checked`), and (3) `xorLamp` lights up only when **they are different** (`switchA.checked !== switchB.checked`). Put the wiring on **both** Switch A and Switch B, test all four switch combinations (both OFF, A only, B only, both ON) in the browser, and report what each lamp shows!",
+          "expectedObservation": "All three lamps match Crash Course CS #3's rules across all four combinations (`AND` lights only on both ON; `OR` lights on A, B, or both; `XOR` lights on A or B alone and turns back OFF when both are ON), whether you flip Switch A or Switch B.",
+          "followUpTask": "Verify that clicking Switch B alone updates `andLamp`, `orLamp`, and `xorLamp` identically to clicking Switch A (no one-sided dead switch), using `AND` (`&&`, both ON), `OR` (`||`, at least one ON), and `XOR` (`!==`, only one ON).",
+          "nextExperiment": "experimentC"
+        },
+        "experimentC": {
+          "title": "Where Pure Logic Gates Hit Their Limit",
+          "learnerPrompt": "Open **View Page Source** on `gates.html` and test two limits: (1) notice how long and repetitive your `switchA` and `switchB` `onchange` wires look, and (2) try leaving Switch A ON, then pressing **Refresh (`F5` or `Ctrl+R`)**—or imagine trying to compute `19 + 23` using only true/false checkboxes. What two jobs can these live gate wires NOT handle yet?",
+          "expectedObservation": "Every rule had to be copied identically into both Switch A and Switch B (`wiring duplication`), and the page cannot do everyday math on multi-digit numbers or remember past switch states across a refresh (`combinational logic` reacts only to current switches).",
+          "followUpTask": "Run a final Lesson 5 work check to confirm all four gates (`NOT`, `AND`, `OR`, `XOR`) work cleanly in `gates.html`, then complete the Lesson 5 'What breaks if...' review.",
+          "nextExperiment": null
+        }
+      },
+      "codeReviewQuestions": [
+        "In plain words, how does an `AND gate` (`&&`, both must be ON) differ from an `OR gate` (`||`, at least one ON) when Switch A is ON and Switch B is OFF?",
+        "Why does the `XOR gate` (`!==`, only-one-ON rule) turn OFF again when both Switch A and Switch B are flipped ON?",
+        "What breaks if you write the `onchange` action wire (the tag's flip listener) on `switchA` and forget to copy it onto `switchB`?",
+        "If you want to change the lit color from `'gold'` to `'lightgreen'` on every gate lamp, how many spots in `gates.html` must you edit by hand—and why?"
+      ]
+    },
+    {
+      "phase": 6,
+      "slug": "06-alu-inline-math",
+      "directory": "curriculum/06-alu-inline-math",
+      "entryFile": "curriculum/06-alu-inline-math/alu.html",
+      "status": "active",
+      "title": "The Calculator Unit (ALU): Equations vs. Evaluated Answers",
+      "episodes": [
+        "https://www.youtube.com/watch?v=1I5ZMmrOfnA"
+      ],
+      "videoPrompts": [
+        {
+          "title": "How Computers Calculate - the ALU (Crash Course CS #5)",
+          "url": "https://www.youtube.com/watch?v=1I5ZMmrOfnA",
+          "watchWhen": "before_experimentA",
+          "youtubeGeminiPrompt": "Quiz me interactively on this video—4 short questions, ONE question at a time, waiting for my answer before moving on. Stick to everyday standard language and translate any specialized hardware terms into plain English first. Focus on: (1) what the Arithmetic and Logic Unit / ALU (the computer's built-in calculator part) does, (2) why adding two numbers can produce an extra \"carry\" bit—and what overflow (running out of room when a number gets too big for its fixed slots) means, (3) what simple warning lights/flags like Zero (the answer is 0) and Overflow tell the rest of the computer, and (4) why a calculator unit only works on the numbers handed to it right now without remembering earlier answers. Give clickable video timestamps for hints, and skip formal programming language syntax."
+        }
+      ],
+      "episodeNotes": "Watch Crash Course CS Episode 5 (the ALU). Contrast literal math formulas printed in HTML text against inline action wires that evaluate expressions down to one single number, expose the '5' + '3' = '53' text-gluing trap, and wire Zero and 8-bit Overflow status lamps using conditional inline styles.",
+      "gradingMode": "html-inline-alu",
+      "devtoolsFocus": [
+        "View Page Source",
+        "Elements",
+        "Console (only if a wire errors)"
+      ],
+      "allowedPrimitives": [
+        "Phase 1–5 HTML, inline style & inline action attributes (onclick, oninput, onchange)",
+        "number entry boxes (<input type=\"number\">)",
+        "math operations (+, -, *, /) and value comparisons (===, >, <)",
+        "converting input text to real numbers with Number(...)"
+      ],
+      "forbiddenEarlyAbstractions": [
+        "<style> tags",
+        "CSS classes (class=\"...\")",
+        "external .css stylesheets",
+        "<script> tags",
+        "external .js / .ts files",
+        "function / var / let / const keywords",
+        "for / while loops",
+        "addEventListener",
+        "localStorage",
+        "frameworks"
+      ],
+      "vocabularyGate": {
+        "experimentA": {
+          "trigger": "learner observes literal math text in HTML staying uncalculated on screen while the same equation inside onclick turns into a single number on screen (even though View Page Source still holds the equation)",
+          "unlockTerms": [
+            "expression (a math formula waiting to be worked out)",
+            "evaluation (working a formula down into one single answer)",
+            "ALU (the computer's built-in math and logic calculator)"
+          ]
+        },
+        "experimentB": {
+          "trigger": "learner wires numA.value + numB.value, sees 5 + 3 print as 53 on screen, and fixes it to 8 using Number(...)",
+          "unlockTerms": [
+            "string concatenation (gluing text digits side-by-side instead of adding)",
+            "numeric addition (true math addition)",
+            "type conversion (turning text characters into real numbers with Number(...))"
+          ]
+        },
+        "experimentC": {
+          "trigger": "learner adds Zero and 8-bit Overflow lamps using inline conditional styles and triggers both flags with 0 + 0 and 200 + 100",
+          "unlockTerms": [
+            "ALU status flag (a warning light describing the answer, like Zero or Overflow)",
+            "8-bit overflow (a number exceeding 255, the top limit of 8 bits)"
+          ]
+        }
+      },
+      "experiments": {
+        "experimentA": {
+          "title": "Printed Equation vs. Calculated Answer",
+          "learnerPrompt": "After watching Crash Course CS Episode 5, open the blank file curriculum/06-alu-inline-math/alu.html. Build a clean HTML page containing one plain line that prints a math formula directly: `<p>HTML text prints literally: (19 + 23) * 2</p>`. Right below it, add a blank-ish result slot `<p id=\"mathAnswer\">?</p>` and a button `<button onclick=\"mathAnswer.textContent = (19 + 23) * 2\">Calculate</button>`. Save, open in Chrome or Edge, click **Calculate**, and compare the browser screen + **Elements** against **View Page Source**. What happened to `(19 + 23) * 2` in each place?",
+          "expectedObservation": "The plain `<p>` keeps showing the text `(19 + 23) * 2`, while clicking **Calculate** replaced `?` with the single number `84` on screen and in **Elements**—yet **View Page Source** still shows the equation `(19 + 23) * 2` waiting inside the button's wire!",
+          "followUpTask": "Style your `mathAnswer` box inline so it looks like a clear calculator readout showing `84` when clicked, keeping the literal `<p>` equation visible above it so you can see the difference between passive text and an `expression` (a formula waiting to be solved) undergoing `evaluation` (turning into one single answer).",
+          "nextExperiment": "experimentB"
+        },
+        "experimentB": {
+          "title": "The '5 + 3 = 53' Trap (Text vs. Numbers)",
+          "learnerPrompt": "Now add a live two-number adder below Experiment A inside `alu.html`: two `<input type=\"number\">` boxes (`id=\"numA\"` starting at `value=\"5\"` and `id=\"numB\"` starting at `value=\"3\"`), a result readout `<span id=\"sumOut\">?</span>`, and an **Add** `<button>` (or `oninput` wires). First, deliberately write `sumOut.textContent = numA.value + numB.value` without wrapping them in `Number(...)`. Save, refresh, click **Add**, and tell me what surprising answer shows up for `5` and `3`!",
+          "expectedObservation": "Instead of `8`, the screen printed `53` because HTML box `.value` arrives as plain text characters, so `+` glued `'5'` and `'3'` side-by-side!",
+          "followUpTask": "Wrap both inputs using `type conversion` (changing text digits into real numbers with `Number(...)`), like `Number(numA.value) + Number(numB.value)`, and wire it on **Add** (and optionally `oninput` on both number boxes) so `5 + 3` calculates `8` through `numeric addition` (real math) instead of `string concatenation` (gluing text digits).",
+          "nextExperiment": "experimentC"
+        },
+        "experimentC": {
+          "title": "Adding Zero & 8-Bit Overflow Status Lamps",
+          "learnerPrompt": "In Crash Course CS #5, an 8-bit calculator (ALU) only fits numbers from `0` to `255` and raises warning lights when something special happens. Add two inline-styled indicator lamps to `alu.html`: `<span id=\"zeroLamp\" ...>ZERO</span>` and `<span id=\"overflowLamp\" ...>OVERFLOW</span>`. Update your **Add** (and/or `oninput`) wire so after calculating the sum: if the sum equals `0` (`=== 0`), `zeroLamp` lights up (otherwise dark); and if the sum is greater than `255` (`> 255`), `overflowLamp` lights up red (otherwise dark). Test `0 + 0` and `200 + 100` in Chrome or Edge—and notice what happens to `300` the moment you type new numbers!",
+          "expectedObservation": "`0 + 0` lights the ZERO lamp, `200 + 100` shows `300` and lights the red OVERFLOW lamp, and typing new numbers wipes away the previous answer because this calculator has nowhere to save old answers.",
+          "followUpTask": "Verify that `zeroLamp` and `overflowLamp` both turn ON when triggered and turn back OFF on normal sums like `5 + 3`, run a final Lesson 6 work check, and complete the Lesson 6 'What breaks if...' review.",
+          "nextExperiment": null
+        }
+      },
+      "codeReviewQuestions": [
+        "Why did `<p>(19 + 23) * 2</p>` stay literal text on screen while `(19 + 23) * 2` inside `onclick` underwent `evaluation` (turning the formula into one single answer `84`)?",
+        "After clicking **Calculate**, why does **View Page Source** still show `(19 + 23) * 2` even though **Elements** shows `84`?",
+        "Why did `numA.value + numB.value` give `53` instead of `8`, and what did `Number(...)` (`type conversion` from text to real numbers) change?",
+        "Once you calculate `200 + 100 = 300` and trigger the `8-bit overflow` flag (exceeding 255), can this calculator remember `300` while you use the same boxes to add `4 + 5`? Why or why not?"
+      ]
+    },
+    {
+      "phase": 7,
+      "slug": "07-memory-volatile-ram",
+      "directory": "curriculum/07-memory-volatile-ram",
+      "entryFile": "curriculum/07-memory-volatile-ram/memory.html",
+      "status": "active",
+      "title": "Memory Latches & Temporary Browser Storage (Registers & RAM)",
+      "episodes": [
+        "https://www.youtube.com/watch?v=fpnE6UAfbtU"
+      ],
+      "videoPrompts": [
+        {
+          "title": "Registers and RAM (Crash Course CS #6)",
+          "url": "https://www.youtube.com/watch?v=fpnE6UAfbtU",
+          "watchWhen": "before_experimentA",
+          "youtubeGeminiPrompt": "Quiz me interactively on this video—4 short questions, ONE question at a time, waiting for my answer each time. Use plain everyday words first whenever explaining a special term. Focus on: (1) how a latch (a tiny loop that holds ON or OFF even after you stop pressing a button) remembers 1 bit of information, (2) how registers (small single-value storage slots) hold a whole number ready for the calculator, (3) how RAM (main working memory arranged in a grid of numbered slots) lets a computer read and write any slot quickly, and (4) what \"volatile\" means (temporary memory that forgets everything the moment power turns off). Give clickable video timestamps for hints, and keep it conceptual without formal script files."
+        }
+      ],
+      "episodeNotes": "Watch Crash Course CS Episode 6 (latches, registers, RAM, and volatile memory). Build a SET/RESET latch and a read-modify-write counting register using DOM elements and inline onclick wires—then feel browser refresh wipe everything back to 0.",
+      "gradingMode": "html-inline-memory",
+      "devtoolsFocus": [
+        "Elements",
+        "Console (only if a wire errors)"
+      ],
+      "allowedPrimitives": [
+        "Phase 1–6 HTML, inline style & inline onclick wires",
+        "using page elements (id.textContent) as visible memory slots (Read → Calculate → Write Back)"
+      ],
+      "forbiddenEarlyAbstractions": [
+        "<style> tags",
+        "CSS classes (class=\"...\")",
+        "external .css stylesheets",
+        "<script> tags",
+        "external .js / .ts files",
+        "function / var / let / const keywords",
+        "for / while loops",
+        "localStorage / sessionStorage / indexedDB / cookies",
+        "frameworks"
+      ],
+      "vocabularyGate": {
+        "experimentA": {
+          "trigger": "learner clicks a SET button to turn a lamp ON, sees it remain lit after releasing the mouse, and uses a separate RESET button to clear it back OFF",
+          "unlockTerms": [
+            "memory latch (a two-state holder that keeps ON or OFF after a click ends)",
+            "state persistence between clicks (remembering past clicks while the tab stays open)"
+          ]
+        },
+        "experimentB": {
+          "trigger": "learner wires buttons that read a visible counter slot's current number, add 1 or 5, and write the new total back into that same slot",
+          "unlockTerms": [
+            "register (a small single-number memory slot ready for the calculator)",
+            "read-modify-write (reading the saved value, calculating, and saving the new value back)"
+          ]
+        },
+        "experimentC": {
+          "trigger": "learner latches ON and builds a non-zero count, hits Refresh (F5 / Ctrl+R), and observes every stored state wipe clean back to the disk HTML defaults",
+          "unlockTerms": [
+            "RAM (fast working memory while a machine is running)",
+            "volatile memory (temporary memory that forgets everything when refreshed or powered off)"
+          ]
+        }
+      },
+      "experiments": {
+        "experimentA": {
+          "title": "Building a SET / RESET Memory Latch",
+          "learnerPrompt": "After watching Crash Course CS Episode 6, open the blank file curriculum/07-memory-volatile-ram/memory.html. Unlike a checkbox or an adder that only shows what is happening *right now*, a **latch** holds ON or OFF *after* you release a push button. Build a clean HTML page with a lamp `<p id=\"latchLamp\" style=\"background-color: #333333; color: #ffffff;\">MEMORY: OFF</p>` and two `<button>` controls: **SET (ON)** (`onclick` turns `latchLamp` `'gold'` and `'MEMORY: ON'`) and **RESET (OFF)** (`onclick` returns `latchLamp` dark and `'MEMORY: OFF'`). Save, open in Chrome or Edge alongside DevTools **Elements**, click **SET**, let go of the mouse, and tell me where that ON state is living after the button click ends!",
+          "expectedObservation": "Even after releasing the mouse button (unlike a momentary switch), `latchLamp` stays `'gold'` and `'MEMORY: ON'` because the live **Elements** tree in memory keeps holding the overwritten `style` and text until **RESET** changes it back.",
+          "followUpTask": "Test clicking **SET** twice in a row (verify it stays ON), then **RESET** (verify it returns cleanly to `'MEMORY: OFF'`), demonstrating a working `memory latch` (a two-state holder that keeps ON or OFF after the click ends).",
+          "nextExperiment": "experimentB"
+        },
+        "experimentB": {
+          "title": "A Counting Register (Read → Calculate → Write Back)",
+          "learnerPrompt": "Now add a 1-slot number holder below your latch: `<span id=\"regValue\">0</span>` inside a styled box, plus three buttons: **+1**, **+5**, and **Reset to 0**. Inside `+1`'s `onclick` wire, read what is currently sitting in `regValue.textContent`, convert it with `Number(...)`, add `1`, and write the answer right back into `regValue.textContent`! Wire `+5` and `Reset to 0` the same way. Save, refresh, click `+1` three times and `+5` once, and watch **Elements**—what number appears and why?",
+          "expectedObservation": "Each click reads the number currently sitting in `<span id=\"regValue\">`, adds `1` or `5`, and overwrites that same slot in DevTools **Elements**, stepping cleanly `0 → 1 → 2 → 3 → 8`.",
+          "followUpTask": "Make sure `+1`, `+5`, and `Reset to 0` all work reliably so your `register` (the single-number memory slot) follows a clean `read-modify-write` cycle (reading the old value, calculating, and saving back).",
+          "nextExperiment": "experimentC"
+        },
+        "experimentC": {
+          "title": "The Refresh Test — Why Working Memory Forgets",
+          "learnerPrompt": "Click **SET** so `latchLamp` is ON, and click `+1` / `+5` until `regValue` holds something like `17`. Now press **Refresh (`F5` or `Ctrl+R`)** in Chrome or Edge! What happened to both `latchLamp` and `regValue`—and how does that match what Crash Course CS #6 explained about RAM?",
+          "expectedObservation": "Refreshing immediately wipes `latchLamp` back to `MEMORY: OFF` and `regValue` back to `0` because the browser reloads the original file from disk and discards the open tab's temporary (`volatile`) working memory—just like RAM losing power.",
+          "followUpTask": "Verify your complete `memory.html` (working SET/RESET latch plus `+1`/`+5`/`Reset` register) with a work check, then complete the Lesson 7 'What breaks if...' review.",
+          "nextExperiment": null
+        }
+      },
+      "codeReviewQuestions": [
+        "After you click **SET** and release the mouse button, a `<button>` doesn't stay pressed like a checkbox—where is that ON `memory latch` state (remembering past clicks) actually stored?",
+        "In `regValue.textContent = Number(regValue.textContent) + 1`, explain what happens on the right side of `=` first, and what happens on the left side second during `read-modify-write`.",
+        "What breaks if you accidentally forget `Number(...)` inside the `+1` button and click `+1` three times starting from `0`?",
+        "Why did pressing Refresh erase `17` back to `0`—even though `memory.html` on your hard drive wasn't touched? Connect this to `volatile memory` (temporary RAM that forgets when power or the tab resets)."
+      ]
+    },
+    {
+      "phase": 8,
+      "slug": "08-cpu-plugboard-spaghetti",
+      "directory": "curriculum/08-cpu-plugboard-spaghetti",
+      "entryFile": "curriculum/08-cpu-plugboard-spaghetti/plugboard.html",
+      "status": "active",
+      "title": "The CPU Step, Conditional Jumps & Plugboard Tangling",
+      "episodes": [
+        "https://www.youtube.com/watch?v=FZGugFqdr60",
+        "https://www.youtube.com/watch?v=zltgXvg6r3k",
+        "https://www.youtube.com/watch?v=nwDq4adJwzM"
+      ],
+      "videoPrompts": [
+        {
+          "title": "The Central Processing Unit / CPU (Crash Course CS #7)",
+          "url": "https://www.youtube.com/watch?v=FZGugFqdr60",
+          "watchWhen": "before_experimentA",
+          "youtubeGeminiPrompt": "Quiz me interactively on this video—4 short questions, ONE question at a time, waiting for my answer. Use plain everyday words and translate terms like \"fetch, decode, execute\" into ordinary actions first. Focus on: (1) how the CPU (the main coordinator connecting memory and calculator) runs one step at a time, (2) what the Fetch → Decode → Execute loop (grabbing an instruction, figuring out what it asks, and running it) actually does, (3) why a clock ticks steadily to keep every step in order, and (4) how a step ends by saving the new answer back into memory. Give clickable video timestamps for hints."
+        },
+        {
+          "title": "Instructions & Programs (Crash Course CS #8)",
+          "url": "https://www.youtube.com/watch?v=zltgXvg6r3k",
+          "watchWhen": "before_experimentA",
+          "youtubeGeminiPrompt": "Quiz me interactively on this video—4 short questions, ONE question at a time, waiting for my answer. Keep every explanation in plain everyday language! Focus on: (1) how a machine stores instructions as numbers in memory just like data, (2) what a conditional jump (an instruction that says \"if this check is true, skip to a different step or stop\") does, and (3) why jumping based on a check lets a machine make decisions and repeat steps instead of running straight through once. Use clickable video timestamps for hints, and do not teach formal programming language syntax yet."
+        },
+        {
+          "title": "Early Programming (Crash Course CS #10)",
+          "url": "https://www.youtube.com/watch?v=nwDq4adJwzM",
+          "watchWhen": "before_experimentB",
+          "youtubeGeminiPrompt": "Quiz me interactively on this video—3 short questions, ONE question at a time, waiting for my answer. Keep the language plain and everyday! Focus on: (1) how early machines like ENIAC had to be reprogrammed by physically unplugging and replugging tangled patch wires across a board, (2) why keeping instructions inside changeable memory instead of hand-wired cables was a giant breakthrough, and (3) how painful it was to find or fix a mistake when wires were tangled across hardware. Give clickable video timestamps for hints."
+        }
+      ],
+      "episodeNotes": "Watch Crash Course CS Episodes 7, 8, and 10 (Episode 9 Advanced CPU Designs is optional bonus viewing). Combine registers, ALU math, and conditional halts into an inline-wired control desk—deliberately triggering ENIAC 'plugboard spaghetti' friction inside HTML attributes so Phase 9's formal programming languages feel like an enormous relief.",
+      "gradingMode": "html-inline-plugboard",
+      "devtoolsFocus": [
+        "View Page Source",
+        "Elements"
+      ],
+      "allowedPrimitives": [
+        "Phase 1–7 HTML, inline style & inline onclick wires",
+        "conditional checks (if/else) enforcing a halt limit across multiple register displays"
+      ],
+      "forbiddenEarlyAbstractions": [
+        "<style> tags",
+        "CSS classes (class=\"...\")",
+        "external .css stylesheets",
+        "<script> tags",
+        "external .js / .ts files",
+        "function / var / let / const keywords",
+        "for / while loops",
+        "addEventListener",
+        "localStorage",
+        "frameworks"
+      ],
+      "vocabularyGate": {
+        "experimentA": {
+          "trigger": "learner wires a Step button that reads an accumulator register, checks a limit like 10 before deciding whether to add +2 or turn on a HALT lamp, and sees repeated clicks stop cleanly at the limit",
+          "unlockTerms": [
+            "clock step / cycle (one single tick of the machine's work loop)",
+            "conditional jump / branch (deciding whether to keep running or skip to stop)",
+            "halt state (stopped cleanly at a limit until reset)"
+          ]
+        },
+        "experimentB": {
+          "trigger": "learner finishes wiring Step +2, +1, Double, and Reset buttons solely via inline onclick and inline style attributes and inspects the crowded HTML source",
+          "unlockTerms": [
+            "instruction set (the fixed menu of actions a machine can carry out)",
+            "plugboard wiring (tangling every action wire directly onto HTML tags)"
+          ]
+        },
+        "experimentC": {
+          "trigger": "learner counts how many scattered inline wires must be edited just to change one shared limit or lamp color—and sees how missing one spot creates a silent bug",
+          "unlockTerms": [
+            "spaghetti wiring (scattered, repeated rules tangled inside page structure)",
+            "separation of concerns (keeping page structure, program rules, and styling neatly apart)"
+          ]
+        }
+      },
+      "experiments": {
+        "experimentA": {
+          "title": "One Click = One Clock Step (With a Conditional Halt)",
+          "learnerPrompt": "After watching Crash Course CS Episodes 7 and 8, open the blank file curriculum/08-cpu-plugboard-spaghetti/plugboard.html. Build a small processor desk with two visible registers—an Accumulator (`<span id=\"acc\">0</span>`) and a Step Counter (`<span id=\"steps\">0</span>`)—plus a status lamp (`<span id=\"haltLamp\" style=\"background-color: #2e7d32; color: #ffffff;\">RUNNING</span>`). Add a **STEP (+2)** button whose `onclick` wire acts like one machine tick: check **if** `Number(acc.textContent) < 10`, add `2` to `acc`, add `1` to `steps`, and if `acc` has now reached `10` (or in the `else` branch), switch `haltLamp` to red (`'#b71c1c'`) and `'HALTED'`. Click **STEP (+2)** 7 times in Chrome or Edge and report what happens on clicks 1–5 vs. clicks 6–7!",
+          "expectedObservation": "Clicks 1–5 step `acc` `2 → 4 → 6 → 8 → 10` and `steps` `1 → 5`; as soon as `acc` reaches `10`, `haltLamp` turns red (`HALTED`), and extra clicks refuse to raise `acc` or `steps` any higher.",
+          "followUpTask": "Make sure `haltLamp` turns red `'HALTED'` right when `acc` reaches `10` (or on any subsequent click), and both `acc` and `steps` stay frozen once in the `halt state` (stopped at the limit via a `conditional jump` check).",
+          "nextExperiment": "experimentB"
+        },
+        "experimentB": {
+          "title": "Building the Full ENIAC Plugboard Desk",
+          "learnerPrompt": "Watch Crash Course CS Episode 10, then wire three more buttons onto your processor desk—still using **only** inline `onclick` and `style` attributes inside HTML tags (no `<script>` tags and no helper functions!): (1) **+1** (only adds `1` if `acc < 10`, updates `steps`, and halts if `acc >= 10`), (2) **DOUBLE (×2)** (if `acc < 10`, doubles `acc`, increments `steps`, and halts if `acc >= 10`), and (3) **RESET** (resets `acc` to `0`, `steps` to `0`, and returns `haltLamp` to green `'RUNNING'`). Save, test all four buttons in Chrome or Edge, and then open **View Page Source**—what does your HTML file look like now?",
+          "expectedObservation": "All four buttons behave like a working small `instruction set` (STEP +2, +1, DOUBLE, RESET), while **View Page Source** looks like an ENIAC wall of tangled cables—long repeated checks and colors packed inside `<button>` attributes.",
+          "followUpTask": "Check every button thoroughly: `+1` twice (`0 → 1 → 2`), `DOUBLE` (`2 → 4`), `STEP +2` (`4 → 6 → 8 → 10` halting cleanly), and `RESET` restoring `0`, `0`, and green `RUNNING`.",
+          "nextExperiment": "experimentC"
+        },
+        "experimentC": {
+          "title": "Feeling Why Humans Invented Programming Languages",
+          "learnerPrompt": "Imagine we want to raise your machine's stop limit from `10` to `20` and change the `HALTED` lamp color from red to orange. Without leaving **View Page Source**, count how many separate places inside your HTML buttons you would have to edit by hand—and think about what breaks if you accidentally miss just ONE button! Tell me what goes wrong.",
+          "expectedObservation": "Because the limit (`10`) and halt styling are copy-pasted across three separate `onclick` wires (plus `RESET`'s starting color), missing even one creates a mismatch where `+1` halts at `10` while `STEP +2` keeps climbing—the exact `plugboard wiring` frustration from Crash Course CS #10.",
+          "followUpTask": "Keep all four buttons (`STEP +2`, `+1`, `DOUBLE`, `RESET`) consistent on your working limit (keep `10` consistently everywhere), run a final Lesson 8 work check, and complete the Lesson 8 'What breaks if...' review to unlock formal programming languages in Lesson 9!",
+          "nextExperiment": null
+        }
+      },
+      "codeReviewQuestions": [
+        "When you click **STEP (+2)** once, what three sub-steps happen inside that single `clock step` (one tick of the machine: read, check/calculate, write back)?",
+        "How does checking `if (Number(acc.textContent) < 10)` work like a `conditional jump` (an 'if true keep going, otherwise halt' fork) from Crash Course CS #8?",
+        "Why is putting `onclick=\"...\"` rules directly inside `<button>` tags just like wiring ENIAC's physical plugboard—and what happens when two buttons need the exact same rule?",
+        "If we wanted the computer to automatically repeat `+2` 100 times in a row on a single click—or share one clean `checkHalt` rule across every button—what do we need that inline tag attributes cannot easily give us?"
+      ]
+    },
+    {
+      "phase": 9,
+      "slug": "09-formal-js-ts",
+      "directory": "curriculum/09-formal-js-ts",
+      "status": "planned",
+      "title": "Unplugging the Wires: Programming Languages, Loops & TypeScript",
+      "episodes": [
+        "https://www.youtube.com/watch?v=RU1u-js7db8",
+        "https://www.youtube.com/watch?v=l26oaHV7D40"
+      ],
+      "videoPrompts": [
+        {
+          "title": "The First Programming Languages (Crash Course CS #11)",
+          "url": "https://www.youtube.com/watch?v=RU1u-js7db8",
+          "watchWhen": "before_experimentA",
+          "youtubeGeminiPrompt": "Quiz me interactively on this video—4 short questions, ONE question at a time. Use plain everyday words first before any special computer term. Focus on: (1) why moving from plugboards and raw 1s-and-0s to written human-readable words changed everything, (2) what a compiler (a translator that turns human-readable rules into machine numbers) does, and (3) how Grace Hopper's work helped make programming portable across machines."
+        },
+        {
+          "title": "Programming Basics: Statements & Functions (Crash Course CS #12)",
+          "url": "https://www.youtube.com/watch?v=l26oaHV7D40",
+          "watchWhen": "before_experimentA",
+          "youtubeGeminiPrompt": "Quiz me interactively on this video—4 short questions, ONE question at a time. Keep the words simple and everyday! Focus on: (1) what a variable (a named memory box) is, (2) how if/else forks and while/for loops repeat work automatically, and (3) why grouping repeated steps into a named function eliminates copy-paste bugs."
+        }
+      ],
+      "episodeNotes": "Watch Crash Course CS Episodes 11 and 12 (plus later 25–26 for GUIs & event loops). Strip every inline onclick/onchange wire out of HTML and formally introduce JavaScript and strict TypeScript: named variables (let/const), reusable functions, loops, addEventListener, typed event interfaces, and Turing completeness—while intentionally keeping styling via inline el.style mutations so Phase 10 proves why CSS stylesheets exist.",
       "gradingMode": "playwright-and-tsc",
       "devtoolsFocus": [
         "Console",
         "Elements > Event Listeners"
       ],
-      "frictionGoal": "Feel the repetition and brittleness of mutating el.style inline and attaching individual addEventListener calls to every generated log row.",
+      "frictionGoal": "Feel relief unplugging inline onclick cables into reusable functions/loops—while now feeling the remaining friction of mutating el.style inline and attaching individual addEventListener calls to every generated log row.",
       "allowedPrimitives": [
-        "Phase 1–3 HTML & Document Model primitives",
-        "strict TypeScript via Bun HTML dev server",
-        "Boolean logic (if/else, &&, ||, !)",
+        "Phase 1–8 HTML & inline el.style mutations",
+        "strict TypeScript via Bun HTML dev server (<script type=\"module\">)",
+        "variables (let / const), reusable functions, loops (for / while), Boolean logic (if/else, &&, ||, !)",
         "document.querySelector / createElement / textContent",
         "per-element addEventListener",
-        "inline el.style mutations",
         "typed event payload interfaces"
       ],
       "forbiddenEarlyAbstractions": [
         ".css files",
         "<style> tags",
+        "CSS classes (class=\"...\")",
         "CSSStyleSheet",
+        "inline HTML event attributes (onclick / onchange / oninput)",
         "event delegation",
         "localStorage",
         "indexedDB",
@@ -380,24 +874,24 @@
       "vocabularyGate": {}
     },
     {
-      "phase": 5,
-      "slug": "05-cssom-delegation",
-      "directory": "curriculum/05-cssom-delegation",
+      "phase": 10,
+      "slug": "10-cssom-delegation",
+      "directory": "curriculum/10-cssom-delegation",
       "status": "planned",
-      "title": "CSSOM, Cascade & Event Delegation",
+      "title": "Shared Stylesheets, Cascade & Shared Event Handling",
       "episodes": [],
-      "episodeNotes": "Refactor Phase 4 friction into CSSStyleSheet / external .css, bubbling delegation, and CustomEvent—then feel browser refresh wipe in-memory state.",
+      "episodeNotes": "Refactor Phase 9 inline el.style repetition and per-row listeners into CSSStyleSheet / external .css stylesheets, class selectors, bubbling delegation, and CustomEvent—then feel browser refresh wipe working memory again on a rich logged app.",
       "gradingMode": "playwright",
       "devtoolsFocus": [
         "Elements > Styles",
         "Elements > Computed",
         "Console"
       ],
-      "frictionGoal": "Hit browser refresh and lose the entire carefully logged event history so Phase 6 persistence solves a real pain point.",
+      "frictionGoal": "Hit browser refresh and lose the entire carefully logged event history so Phase 11 permanent storage solves a real pain point.",
       "allowedPrimitives": [
-        "Phase 1–4 primitives",
+        "Phase 1–9 primitives",
         "CSSStyleSheet & insertRule / cssRules",
-        "external .css stylesheets",
+        "external .css stylesheets & class selectors",
         "getComputedStyle",
         "event bubbling & container delegation",
         "Element.closest()",
@@ -417,11 +911,11 @@
       "vocabularyGate": {}
     },
     {
-      "phase": 6,
-      "slug": "06-sqlite-persistence",
-      "directory": "curriculum/06-sqlite-persistence",
+      "phase": 11,
+      "slug": "11-sqlite-persistence",
+      "directory": "curriculum/11-sqlite-persistence",
       "status": "planned",
-      "title": "Relational Persistence with bun:sqlite",
+      "title": "Permanent Tables with bun:sqlite",
       "episodes": [],
       "episodeNotes": "Pre-built read-only bridge-server.ts wires the browser UI to src/event-store.ts so she focuses purely on SQL tables, append-only logs, parameterized queries, and TS row-mappers.",
       "gradingMode": "bun-sqlite-and-playwright",
@@ -429,9 +923,9 @@
         "Elements",
         "Console"
       ],
-      "frictionGoal": "See events survive refresh via a mysterious black-box bridge-server.ts so deleting that bridge in Phase 7 reveals why HTTP backends exist.",
+      "frictionGoal": "See events survive refresh via a mysterious black-box bridge-server.ts so deleting that bridge in Phase 12 reveals why HTTP web servers exist.",
       "allowedPrimitives": [
-        "Phase 1–5 primitives",
+        "Phase 1–10 primitives",
         "bun:sqlite",
         "SQL DDL (CREATE TABLE, indexes, constraints)",
         "parameterized INSERT / SELECT queries",
@@ -449,13 +943,13 @@
       "vocabularyGate": {}
     },
     {
-      "phase": 7,
-      "slug": "07-hono-sse-network",
-      "directory": "curriculum/07-hono-sse-network",
+      "phase": 12,
+      "slug": "12-hono-sse-network",
+      "directory": "curriculum/12-hono-sse-network",
       "status": "planned",
-      "title": "Delete the Bridge: Hono, Zod & Server-Sent Events",
+      "title": "Delete the Bridge: Hono, Input Checks & Live Tab Sync (SSE)",
       "episodes": [],
-      "episodeNotes": "Delete bridge-server.ts first; build explicit HTTP routes with Hono + Zod, browser fetch(), and live multi-tab synchronization over SSE (/stream).",
+      "episodeNotes": "Delete bridge-server.ts first; build explicit HTTP routes with Hono + Zod, browser fetch(), and live multi-tab synchronization over Server-Sent Events (/stream).",
       "gradingMode": "http-and-playwright-sse",
       "devtoolsFocus": [
         "Network (Fetch/XHR)",
@@ -463,7 +957,7 @@
       ],
       "frictionGoal": "Observe every byte crossing the network boundary and see why untrusted input and multi-client state need explicit protocols.",
       "allowedPrimitives": [
-        "Phase 1–6 primitives",
+        "Phase 1–11 primitives",
         "Hono HTTP server",
         "Zod runtime validation",
         "browser fetch()",
@@ -481,13 +975,13 @@
       "vocabularyGate": {}
     },
     {
-      "phase": 8,
-      "slug": "08-capstone-security",
-      "directory": "curriculum/08-capstone-security",
+      "phase": 13,
+      "slug": "13-capstone-security",
+      "directory": "curriculum/13-capstone-security",
       "status": "planned",
       "title": "Full-Stack Capstone & Security Hardening",
       "episodes": [],
-      "episodeNotes": "Build the end-to-end capstone, execute and defend an XSS callback (closing the loop back to Phase 1–3 delimiters & parsing!), and implement cookie-based auth sessions.",
+      "episodeNotes": "Build the end-to-end capstone, execute and defend an XSS callback (closing the loop back to Phase 1–3 delimiters AND Phases 5–8 inline onclick wires!), and implement cookie-based auth sessions.",
       "gradingMode": "full-stack-e2e-security",
       "devtoolsFocus": [
         "Network",
@@ -495,9 +989,9 @@
         "Console",
         "Security"
       ],
-      "frictionGoal": "Connect every layer from raw UTF-8/HTML/XML conventions through SQLite, HTTP, SSE, and session security into one cohesive mental model.",
+      "frictionGoal": "Connect every layer from raw UTF-8/HTML/XML conventions and inline wires through SQLite, HTTP, SSE, and session security into one cohesive mental model.",
       "allowedPrimitives": [
-        "All Phase 1–7 primitives",
+        "All Phase 1–12 primitives",
         "HttpOnly / SameSite session cookies",
         "password hashing (Bun.password)",
         "Content-Security-Policy headers",

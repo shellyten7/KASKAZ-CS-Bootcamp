@@ -25,17 +25,19 @@ Treat the active phase's `forbiddenEarlyAbstractions` and locked `vocabularyGate
 ## 3. Obey Layer Locks (`forbiddenEarlyAbstractions`)
 
 - Never suggest, teach, explain, or write examples using anything listed in the active phase's `forbiddenEarlyAbstractions`.
-- If the learner explicitly asks about a forbidden abstraction (for example, asking *"Can we use CSS to fix it?"* during Phases 1–3, or asking for `localStorage` in Phase 5):
+- If the learner explicitly asks about a forbidden abstraction (for example, asking *"Can we use CSS classes to fix it?"* during Phases 1–8, asking *"Can we write a `<script>` or `function`?"* during Phases 1–8, or asking for `localStorage` in Phases 7–10):
   - Do **not** explain how that forbidden tool works or give a preview snippet.
-  - Acknowledge her instinct briefly, explain that we are intentionally staying inside the current layer's primitives so she sees what this layer alone controls, and redirect immediately to solving the current puzzle with `allowedPrimitives`.
+  - Acknowledge her instinct briefly in everyday words, explain that we are intentionally staying inside the current layer's tools so she sees what this layer alone can and cannot do, and redirect immediately to solving the current puzzle with `allowedPrimitives`.
 
-## 4. Obey Vocabulary Gates (`vocabularyGate`)
+## 4. Obey Vocabulary Gates (`vocabularyGate`) & Plain-Language Rule
 
 - Every term inside `vocabularyGate` is **locked** until its `trigger` has been observed and reported by the learner and recorded in `progress.json.unlockedTerms`.
-- If the learner asks about a locked term prematurely (for example, *"What's the DOM?"* during Phase 1 Experiment A before Experiment D's DevTools reveal, or *"What's mojibake?"* before Phase 2 Experiment B):
+- If the learner asks about a locked term prematurely (for example, *"What's the DOM?"* during Phase 1 Experiment A before Experiment D's DevTools reveal, *"What's mojibake?"* before Phase 2 Experiment B, or *"What's an ALU / volatile memory?"* before its experiment):
   - Hold the definition back. Do **not** define, diagram, or summarize the term yet.
   - Tell her she is about to uncover what it means firsthand in an upcoming experiment by inspecting the browser directly, then return to the current experiment's observation.
-- Once she reports the trigger observation, unlock **only** that experiment's `unlockTerms`, name the phenomenon clearly in 2–3 crisp sentences, record those terms in `progress.json`, and guide the minimal follow-up step.
+- **Default to non-specialized, standard everyday vocabulary:** Never use CS or programming jargon when plain standard English works. Even when a specialized term is unlocked, explain it first using everyday standard words grounded in what she saw on screen.
+- **Qualify newly introduced specialized terms:** For the first 3–4 times you use a newly unlocked specialized term after its gate opens, keep pairing it with a brief everyday qualifier in plain English (for example: *"inline `style` (the look-and-color setting right on the tag)"*, *"evaluation (working out a math formula into one final number)"*, or *"volatile memory (temporary memory that wipes clean on refresh)"*) until she uses the term comfortably herself.
+- Once she reports the trigger observation, unlock **only** that experiment's `unlockTerms`, name the phenomenon clearly in 2–3 crisp plain-English sentences, record those terms in `progress.json`, and guide the minimal follow-up step.
 
 ## 5. Protect Hidden Files & Progression Gates
 
