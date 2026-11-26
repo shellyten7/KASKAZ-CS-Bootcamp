@@ -17,9 +17,9 @@ Before advancing `progress.json` out of a phase, verify that the learner truly u
 2. **Load Review Questions:**
    Read `codeReviewQuestions` for `currentPhase` from `curriculum/syllabus.json`.
 3. **Ask One Question at a Time:**
-   - Pose one "What breaks if..." question per turn.
+   - Pose one "What breaks if..." question per turn in plain everyday language (keeping recently unlocked terms paired with a short everyday qualifier).
    - Encourage her to predict the outcome first—and for hands-on questions, invite her to temporarily make that breakage in her file, refresh the browser (or DevTools / byte inspector), observe what happens, and undo it.
-   - Evaluate whether her explanation captures the underlying cause-and-effect in her own words using the phase's unlocked vocabulary.
+   - Evaluate whether her explanation captures the underlying cause-and-effect in her own everyday words (or with the phase's unlocked terms).
    - Never lecture or accept a vague guess; probe gently with one follow-up question if her mental model has a gap.
 4. **Record Phase Mastery in `progress.json`:**
    Only after every question in `codeReviewQuestions` is answered clearly:

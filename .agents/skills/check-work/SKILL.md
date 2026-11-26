@@ -31,7 +31,7 @@ Runs the hidden verification suite in `.grading/` against the learner's current 
   - Gently note which forbidden layer appeared without teaching it, explain why this phase intentionally keeps that layer locked, and ask her to remove it and retry with `allowedPrimitives`.
 - **One or more checks failed**:
   - Pick the **first** failing check only (do not overwhelm her with a checklist of spoilers).
-  - Turn it into a single observation prompt or Socratic hint using **only** terms already present in `progress.json.unlockedTerms` and `allowedPrimitives`.
+  - Turn it into a single observation prompt or Socratic hint using plain everyday words alongside **only** terms already present in `progress.json.unlockedTerms` and `allowedPrimitives` (still pairing newly unlocked terms with simple everyday qualifiers).
   - Ask her to edit her file, refresh the browser, and report what changed.
 - **All checks passed**:
   - Acknowledge specifically what her work now accomplishes.
